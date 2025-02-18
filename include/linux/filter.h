@@ -28,8 +28,6 @@
 #include <asm/byteorder.h>
 #include <uapi/linux/filter.h>
 
-#include <linux/rh_kabi.h>
-
 struct sk_buff;
 struct sock;
 struct seccomp_data;
@@ -438,6 +436,16 @@ static inline bool insn_is_cast_user(const struct bpf_insn *insn)
 		.off   = OFF,					\
 		.imm   = 0 })
 
+/* Unconditional jumps, gotol pc + imm32 */
+
+#define BPF_JMP32_A(IMM)					\
+	((struct bpf_insn) {					\
+		.code  = BPF_JMP32 | BPF_JA,			\
+		.dst_reg = 0,					\
+		.src_reg = 0,					\
+		.off   = 0,					\
+		.imm   = IMM })
+
 /* Relative call */
 
 #define BPF_CALL_REL(TGT)					\
@@ -653,7 +661,7 @@ struct bpf_prog_stats {
 struct sk_filter {
 	refcount_t	refcnt;
 	struct rcu_head	rcu;
-	RH_KABI_EXCLUDE(struct bpf_prog	*prog)
+	struct bpf_prog	*prog;
 };
 
 DECLARE_STATIC_KEY_FALSE(bpf_stats_enabled_key);
@@ -1011,6 +1019,7 @@ u64 __bpf_call_base(u64 r1, u64 r2, u64 r3, u64 r4, u64 r5);
 struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog);
 void bpf_jit_compile(struct bpf_prog *prog);
 bool bpf_jit_needs_zext(void);
+bool bpf_jit_inlines_helper_call(s32 imm);
 bool bpf_jit_supports_subprog_tailcalls(void);
 bool bpf_jit_supports_percpu_insn(void);
 bool bpf_jit_supports_kfunc_call(void);
