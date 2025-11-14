@@ -1,3 +1,511 @@
+* Sat Oct 25 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.60.1.el9_6]
+- ibmveth: Add multi buffers rx replenishment hcall support (Mamatha Inamdar) [RHEL-117437]
+- net: ibmveth: Reset the adapter when unexpected states are detected (Mamatha Inamdar) [RHEL-117437]
+- crypto: xts - Handle EBUSY correctly (CKI Backport Bot) [RHEL-119235] {CVE-2023-53494}
+Resolves: RHEL-117437, RHEL-119235
+
+* Thu Oct 23 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.59.1.el9_6]
+- nvme-tcp: fix premature queue removal and I/O failover (Maurizio Lombardi) [RHEL-105111]
+- KVM: arm64: Disable MPAM visibility by default and ignore VMM writes (Gavin Shan) [RHEL-120964]
+- KVM: arm64: Add a macro for creating filtered sys_reg_descs entries (Gavin Shan) [RHEL-120964]
+- NFSv4: Allow FREE_STATEID to clean up delegations (Benjamin Coddington) [RHEL-118857]
+- SUNRPC: Cleanup/fix initial rq_pages allocation (Benjamin Coddington) [RHEL-108160]
+- fs: fix UAF/GPF bug in nilfs_mdt_destroy (CKI Backport Bot) [RHEL-116666] {CVE-2022-50367}
+- ipv6: sr: Fix MAC comparison to be constant-time (CKI Backport Bot) [RHEL-116384] {CVE-2025-39702}
+Resolves: RHEL-105111, RHEL-108160, RHEL-116384, RHEL-116666, RHEL-118857, RHEL-120964
+
+* Tue Oct 21 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.58.1.el9_6]
+- pstore/ram: Check start of empty przs during init (CKI Backport Bot) [RHEL-122067] {CVE-2023-53331}
+- vsock/virtio: Validate length in packet header before skb_put() (Jon Maloy) [RHEL-114299] {CVE-2025-39718}
+Resolves: RHEL-114299, RHEL-122067
+
+* Mon Oct 20 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.57.1.el9_6]
+- NFSv4/flexfiles: Fix layout merge mirror check. (Benjamin Coddington) [RHEL-118731]
+- NFS: Fix filehandle bounds checking in nfs_fh_to_dentry() (CKI Backport Bot) [RHEL-113610] {CVE-2025-39730}
+Resolves: RHEL-113610, RHEL-118731
+
+* Thu Oct 16 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.56.1.el9_6]
+- NFS: Return the file btime in the statx results when appropriate (Benjamin Coddington) [RHEL-111706]
+- nfs: Add timecreate to nfs inode (Benjamin Coddington) [RHEL-111706]
+- Expand the type of nfs_fattr->valid (Benjamin Coddington) [RHEL-111706]
+- smb: client: fix wrong index reference in smb2_compound_op() (Paulo Alcantara) [RHEL-117879]
+- smb: client: handle unlink(2) of files open by different clients (Paulo Alcantara) [RHEL-117879]
+- smb: client: fix file open check in __cifs_unlink() (Paulo Alcantara) [RHEL-117879]
+- smb: client: fix filename matching of deferred files (Paulo Alcantara) [RHEL-117879]
+- smb: client: fix data loss due to broken rename(2) (Paulo Alcantara) [RHEL-117879]
+- smb: client: fix compound alignment with encryption (Paulo Alcantara) [RHEL-117879]
+- fs/smb: Fix inconsistent refcnt update (Paulo Alcantara) [RHEL-117879] {CVE-2025-39819}
+- ALSA: hda/ca0132: Fix buffer overflow in add_tuning_control (CKI Backport Bot) [RHEL-114848] {CVE-2025-39751}
+- NFS: Fixup allocation flags for nfsiod's __GFP_NORETRY (Benjamin Coddington) [RHEL-116232]
+- xfs: make sure sb_fdblocks is non-negative (CKI Backport Bot) [RHEL-114540]
+- block: fix adding folio to bio (Ming Lei) [RHEL-96789]
+Resolves: RHEL-111706, RHEL-114540, RHEL-114848, RHEL-116232, RHEL-117879, RHEL-96789
+
+* Tue Oct 14 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.55.1.el9_6]
+- scsi: lpfc: Fix buffer free/clear order in deferred receive path (CKI Backport Bot) [RHEL-119115] {CVE-2025-39841}
+Resolves: RHEL-119115
+
+* Sat Oct 11 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.54.1.el9_6]
+- firmware: arm_scpi: Ensure scpi_info is not assigned if the probe fails (Charles Mirabile) [RHEL-113836] {CVE-2022-50087}
+- SUNRPC: call xs_sock_process_cmsg for all cmsg (Olga Kornievskaia) [RHEL-110811]
+- sunrpc: fix client side handling of tls alerts (Olga Kornievskaia) [RHEL-110811] {CVE-2025-38571}
+- efivarfs: Fix slab-out-of-bounds in efivarfs_d_compare (CKI Backport Bot) [RHEL-118256] {CVE-2025-39817}
+- sunrpc: fix handling of server side tls alerts (Steve Dickson) [RHEL-111070] {CVE-2025-38566}
+- platform/x86/intel: power-domains: Use topology_logical_package_id() for package ID (Jay Shin) [RHEL-116679]
+Resolves: RHEL-110811, RHEL-111070, RHEL-113836, RHEL-116679, RHEL-118256
+
+* Thu Oct 09 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.53.1.el9_6]
+- wifi: cfg80211: sme: cap SSID length in __cfg80211_connect_result() (CKI Backport Bot) [RHEL-117578] {CVE-2025-39849}
+- ibmvnic: Use ndo_get_stats64 to fix inaccurate SAR reporting (Mamatha Inamdar) [RHEL-114436]
+- ibmvnic: Fix hardcoded NUM_RX_STATS/NUM_TX_STATS with dynamic sizeof (Mamatha Inamdar) [RHEL-114436]
+- ibmvnic: Add stat for tx direct vs tx batched (Mamatha Inamdar) [RHEL-114436]
+- nfsd: don't ignore the return code of svc_proc_register() (Olga Kornievskaia) [RHEL-93610] {CVE-2025-22026}
+- irdma: free iwdev->rf after removing MSI-X (CKI Backport Bot) [RHEL-111485]
+Resolves: RHEL-111485, RHEL-114436, RHEL-117578, RHEL-93610
+
+* Sat Oct 04 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.52.1.el9_6]
+- crypto: seqiv - Handle EBUSY correctly (CKI Backport Bot) [RHEL-117232] {CVE-2023-53373}
+- ibmvnic: Increase max subcrq indirect entries with fallback (Mamatha Inamdar) [RHEL-116186]
+- hv_netvsc: Fix panic during namespace deletion with VF (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: Fix DSCP value in modify QP (Maxim Levitsky) [RHEL-115069]
+- net: mana: Handle Reset Request from MANA NIC (Maxim Levitsky) [RHEL-115069]
+- net: mana: Set tx_packets to post gso processing packet count (Maxim Levitsky) [RHEL-115069]
+- net: mana: Handle unsupported HWC commands (Maxim Levitsky) [RHEL-115069]
+- net: mana: Add handler for hardware servicing events (Maxim Levitsky) [RHEL-115069]
+- net: mana: Expose additional hardware counters for drop and TC via ethtool. (Maxim Levitsky) [RHEL-115069]
+- hv_netvsc: Set VF priv_flags to IFF_NO_ADDRCONF before open to prevent IPv6 addrconf (Maxim Levitsky) [RHEL-115069]
+- net: mana: Record doorbell physical address in PF mode (Maxim Levitsky) [RHEL-115069]
+- net: mana: Add support for Multi Vports on Bare metal (Maxim Levitsky) [RHEL-115069]
+- net: mana: Switch to page pool for jumbo frames (Maxim Levitsky) [RHEL-115069]
+- net: mana: Add metadata support for xdp mode (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: Handle net event for pointing to the current netdev (Maxim Levitsky) [RHEL-115069]
+- net: mana: Change the function signature of mana_get_primary_netdev_rcu (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: Ensure variable err is initialized (Maxim Levitsky) [RHEL-115069]
+- net: mana: Add debug logs in MANA network driver (Maxim Levitsky) [RHEL-115069]
+- hv_netvsc: Use VF's tso_max_size value when data path is VF (Maxim Levitsky) [RHEL-115069]
+- net: mana: Allow tso_max_size to go up-to GSO_MAX_SIZE (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: request error CQEs when supported (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: Query feature_flags bitmask from FW (Maxim Levitsky) [RHEL-115069]
+- net: mana: Support holes in device list reply msg (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: Allocate PAGE aligned doorbell index (Maxim Levitsky) [RHEL-115069]
+- hv_netvsc: Link queues to NAPIs (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: use the correct page size for mapping user-mode doorbell page (Maxim Levitsky) [RHEL-115069]
+- RDMA/mana_ib: use the correct page table index based on hardware page size (Maxim Levitsky) [RHEL-115069]
+- net: mana: Fix doorbell out of order violation and avoid unnecessary doorbell rings (Maxim Levitsky) [RHEL-115069]
+- net: mana: Fix RX buf alloc_size alignment and atomic op panic (Maxim Levitsky) [RHEL-115069]
+- ALSA: usb-audio: Validate UAC3 power domain descriptors, too (CKI Backport Bot) [RHEL-114688] {CVE-2025-38729}
+- ALSA: usb-audio: Fix size validation in convert_chmap_v3() (CKI Backport Bot) [RHEL-114688]
+- ALSA: usb-audio: Validate UAC3 cluster segment descriptors (CKI Backport Bot) [RHEL-114688] {CVE-2025-39757}
+- HID: core: Harden s32ton() against conversion to 0 bits (CKI Backport Bot) [RHEL-111036] {CVE-2025-38556}
+- HID: stop exporting hid_snto32() (CKI Backport Bot) [RHEL-111036] {CVE-2025-38556}
+- HID: simplify snto32() (CKI Backport Bot) [RHEL-111036] {CVE-2025-38556}
+- eventpoll: Fix semi-unbounded recursion (CKI Backport Bot) [RHEL-111052] {CVE-2025-38614}
+- smb: client: fix session setup against servers that require SPN (Paulo Alcantara) [RHEL-107109]
+- smb: client: allow parsing zero-length AV pairs (Paulo Alcantara) [RHEL-107109]
+Resolves: RHEL-107109, RHEL-111036, RHEL-111052, RHEL-114688, RHEL-115069, RHEL-116186, RHEL-117232
+
+* Sat Sep 27 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.51.1.el9_6]
+- wifi: ath12k: Decrement TID on RX peer frag setup error handling (CKI Backport Bot) [RHEL-114705] {CVE-2025-39761}
+- RDMA/cxgb4: Notify rdma stack for IB_EVENT_QP_LAST_WQE_REACHED event (CKI Backport Bot) [RHEL-100798]
+Resolves: RHEL-100798, RHEL-114705
+
+* Thu Sep 25 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.50.1.el9_6]
+- security/keys: fix slab-out-of-bounds in key_task_permission (CKI Backport Bot) [RHEL-68092] {CVE-2024-50301}
+- KVM: x86/hyper-v: Skip non-canonical addresses during PV TLB flush (Jon Maloy) [RHEL-104730] {CVE-2025-38351}
+Resolves: RHEL-104730, RHEL-68092
+
+* Tue Sep 23 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.49.1.el9_6]
+- io_uring/futex: ensure io_futex_wait() cleans up properly on failure (CKI Backport Bot) [RHEL-114335] {CVE-2025-39698}
+- selftests: tls: add tests for zero-length records (Sabrina Dubroca) [RHEL-114326] {CVE-2025-39682}
+- tls: fix handling of zero-length records on the rx_list (Sabrina Dubroca) [RHEL-114326] {CVE-2025-39682}
+Resolves: RHEL-114326, RHEL-114335
+
+* Sat Sep 20 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.48.1.el9_6]
+- perf trace: Add missing perf_tool__init() (Michael Petlan) [RHEL-105393]
+- ceph: fix client race condition where r_parent becomes stale before sending message (Alex Markuze) [RHEL-114962]
+- ceph: fix client race condition validating r_parent before applying state (Alex Markuze) [RHEL-114962]
+Resolves: RHEL-105393, RHEL-114962
+
+* Thu Sep 18 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.47.1.el9_6]
+- tunnels: reset the GSO metadata before reusing the skb (Antoine Tenart) [RHEL-113916]
+- sctp: linearize cloned gso packets in sctp_rcv (CKI Backport Bot) [RHEL-113333] {CVE-2025-38718}
+- ice: fix max values for dpll pin phase adjust (Petr Oros) [RHEL-113039]
+- ice/ptp: fix crosstimestamp reporting (Petr Oros) [RHEL-112558]
+- ice: fix NULL access of tx->in_use in ice_ll_ts_intr (Petr Oros) [RHEL-112873]
+- ice: fix NULL access of tx->in_use in ice_ptp_ts_irq (Petr Oros) [RHEL-112873]
+- ice: Implement PTP support for E830 devices (Petr Oros) [RHEL-112558]
+- ice: Refactor ice_ptp_init_tx_* (Petr Oros) [RHEL-112558]
+- ice: Add unified ice_capture_crosststamp (Petr Oros) [RHEL-112558]
+- ice: Process TSYN IRQ in a separate function (Petr Oros) [RHEL-112558]
+- ice: Use FIELD_PREP for timestamp values (Petr Oros) [RHEL-112558]
+- ice: Remove unnecessary ice_is_e8xx() functions (Petr Oros) [RHEL-112558]
+- ice: Don't check device type when checking GNSS presence (Petr Oros) [RHEL-112558]
+- ice: Add in/out PTP pin delays (Petr Oros) [RHEL-112558]
+- ice: fix PHY timestamp extraction for ETH56G (Petr Oros) [RHEL-112558]
+- ice: Add correct PHY lane assignment (Petr Oros) [RHEL-112683]
+- ice: Fix ETH56G FC-FEC Rx offset value (Petr Oros) [RHEL-112683]
+- ice: Fix quad registers read on E825 (Petr Oros) [RHEL-112683]
+- ice: Fix E825 initialization (Petr Oros) [RHEL-112683]
+- tcp: drop secpath at the same time as we currently drop dst (Sabrina Dubroca) [RHEL-82136]
+- smb: client: fix use-after-free in cifs_oplock_break (CKI Backport Bot) [RHEL-111196] {CVE-2025-38527}
+- i40e: When removing VF MAC filters, only check PF-set MAC (CKI Backport Bot) [RHEL-109571]
+- cpufreq/cppc: Don't compare desired_perf in target() (Mark Langsdorf) [RHEL-109525]
+- netfilter: nf_conntrack: fix crash due to removal of uninitialised entry (CKI Backport Bot) [RHEL-106432] {CVE-2025-38472}
+- sched/rt: Fix race in push_rt_task (Phil Auld) [RHEL-91800]
+Resolves: RHEL-106432, RHEL-109525, RHEL-109571, RHEL-111196, RHEL-112558, RHEL-112683, RHEL-112873, RHEL-113039, RHEL-113333, RHEL-113916, RHEL-82136, RHEL-91800
+
+* Tue Sep 16 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.46.1.el9_6]
+- net: usb: smsc75xx: Move packet length check to prevent kernel panic in skb_pull (CKI Backport Bot) [RHEL-112246] {CVE-2023-53125}
+- net: usb: smsc75xx: Limit packet length to skb->len (CKI Backport Bot) [RHEL-112246] {CVE-2023-53125}
+- s390/sclp: Fix SCCB present check (CKI Backport Bot) [RHEL-113558] {CVE-2025-39694}
+- use uniform permission checks for all mount propagation changes (Ian Kent) [RHEL-107301] {CVE-2025-38498}
+- do_change_type(): refuse to operate on unmounted/not ours mounts (Ian Kent) [RHEL-107301] {CVE-2025-38498}
+- usb: dwc3: gadget: check that event count does not exceed event buffer length (CKI Backport Bot) [RHEL-107649] {CVE-2025-37810}
+Resolves: RHEL-107301, RHEL-107649, RHEL-112246, RHEL-113558
+
+* Sat Sep 13 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.45.1.el9_6]
+- tunnels: Accept PACKET_HOST in skb_tunnel_check_pmtu(). (Adrian Moreno) [RHEL-113279]
+- igc: fix lock order in igc_ptp_reset (CKI Backport Bot) [RHEL-108118]
+- igc: add lock preventing multiple simultaneous PTM transactions (CKI Backport Bot) [RHEL-108118]
+- igc: cleanup PTP module if probe fails (CKI Backport Bot) [RHEL-108118]
+- igc: handle the IGC_PTP_ENABLED flag correctly (CKI Backport Bot) [RHEL-108118]
+- igc: move ktime snapshot into PTM retry loop (CKI Backport Bot) [RHEL-108118]
+- igc: increase wait time before retrying PTM (CKI Backport Bot) [RHEL-108118]
+- igc: fix PTM cycle trigger logic (CKI Backport Bot) [RHEL-108118]
+- ice: use fixed adapter index for E825C embedded devices (CKI Backport Bot) [RHEL-111766]
+- ice: use DSN instead of PCI BDF for ice_adapter index (CKI Backport Bot) [RHEL-111766]
+Resolves: RHEL-108118, RHEL-111766, RHEL-113279
+
+* Tue Sep 09 2025 Chao YE <cye@redhat.com> [5.14.0-570.44.1.el9_6]
+- ipv6: mcast: Delay put pmc->idev in mld_del_delrec() (CKI Backport Bot) [RHEL-111149] {CVE-2025-38550}
+- posix-cpu-timers: fix race between handle_posix_cpu_timers() and posix_cpu_timer_del() (CKI Backport Bot) [RHEL-112780] {CVE-2025-38352}
+- powerpc/pseries/iommu: create DDW for devices with DMA mask less than 64-bits (CKI Backport Bot) [RHEL-113173]
+Resolves: RHEL-111149, RHEL-112780, RHEL-113173
+
+* Sat Sep 06 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.43.1.el9_6]
+- eth: bnxt: fix missing ring index trim on error path (CKI Backport Bot) [RHEL-104561] {CVE-2025-37873}
+- book3s64/radix : Align section vmemmap start address to PAGE_SIZE (Mamatha Inamdar) [RHEL-109492]
+- book3s64/radix: Fix compile errors when CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP=n (Mamatha Inamdar) [RHEL-109492]
+- net: introduce per netns packet chains (Paolo Abeni) [RHEL-89050]
+- enic: fix incorrect MTU comparison in enic_change_mtu() (John Meneghini) [RHEL-108274]
+- net/enic: Allow at least 8 RQs to always be used (John Meneghini) [RHEL-108274]
+- enic: get max rq & wq entries supported by hw, 16K queues (John Meneghini) [RHEL-106604]
+- enic: cleanup of enic wq request completion path (John Meneghini) [RHEL-106604]
+- enic: added enic_wq.c and enic_wq.h (John Meneghini) [RHEL-106604]
+- enic: remove unused function cq_enet_wq_desc_dec (John Meneghini) [RHEL-106604]
+- enic: enable rq extended cq support (John Meneghini) [RHEL-106604]
+- enic: enic rq extended cq defines (John Meneghini) [RHEL-106604]
+- enic: enic rq code reorg (John Meneghini) [RHEL-106604]
+- enic: Move function from header file to c file (John Meneghini) [RHEL-106604]
+- enic: add dependency on Page Pool (John Meneghini) [RHEL-106604]
+- enic: remove copybreak tunable (John Meneghini) [RHEL-106604]
+- enic: Use the Page Pool API for RX (John Meneghini) [RHEL-106604]
+- enic: Simplify RX handler function (John Meneghini) [RHEL-106604]
+- enic: Move RX functions to their own file (John Meneghini) [RHEL-106604]
+- enic: Fix typo in comment in table indexed by link speed (John Meneghini) [RHEL-106604]
+- enic: Obtain the Link speed only after the link comes up (John Meneghini) [RHEL-106604]
+- enic: Move RX coalescing set function (John Meneghini) [RHEL-106604]
+- enic: Move kdump check into enic_adjust_resources() (John Meneghini) [RHEL-106604]
+- enic: Move enic resource adjustments to separate function (John Meneghini) [RHEL-106604]
+- enic: Adjust used MSI-X wq/rq/cq/interrupt resources in a more robust way (John Meneghini) [RHEL-106604]
+- enic: Allocate arrays in enic struct based on VIC config (John Meneghini) [RHEL-106604]
+- enic: Save resource counts we read from HW (John Meneghini) [RHEL-106604]
+- enic: Make MSI-X I/O interrupts come after the other required ones (John Meneghini) [RHEL-106604]
+- enic: Create enic_wq/rq structures to bundle per wq/rq data (John Meneghini) [RHEL-106604]
+- enic: Report some per queue statistics in ethtool (John Meneghini) [RHEL-106604]
+- enic: Report per queue statistics in netdev qstats (John Meneghini) [RHEL-106604]
+- enic: Collect per queue statistics (John Meneghini) [RHEL-106604]
+- enic: Use macro instead of static const variables for array sizes (John Meneghini) [RHEL-106604]
+- enic: add ethtool get_channel support (John Meneghini) [RHEL-106604]
+- enic: Validate length of nl attributes in enic_set_vf_port (John Meneghini) [RHEL-106604]
+- enic: Replace hardcoded values for vnic descriptor by defines (John Meneghini) [RHEL-106604]
+- enic: Avoid false positive under FORTIFY_SOURCE (John Meneghini) [RHEL-106604]
+- scsi: fnic: Fix missing DMA mapping error in fnic_send_frame() (John Meneghini) [RHEL-106420]
+- scsi: fnic: Set appropriate logging level for log message (John Meneghini) [RHEL-106420]
+- scsi: fnic: Add and improve logs in FDMI and FDMI ABTS paths (John Meneghini) [RHEL-106420]
+- scsi: fnic: Turn off FDMI ACTIVE flags on link down (John Meneghini) [RHEL-106420]
+- scsi: fnic: Fix crash in fnic_wq_cmpl_handler when FDMI times out (John Meneghini) [RHEL-106420]
+- scsi: fnic: Remove unnecessary NUL-terminations (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove redundant flush_workqueue() calls (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unnecessary spinlock locking and unlocking (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace fnic->lock_flags with local flags (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace use of sizeof with standard usage (John Meneghini) [RHEL-106419]
+- scsi: fnic: Fix indentation and remove unnecessary parenthesis (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unnecessary debug print (John Meneghini) [RHEL-106419]
+- scsi: fnic: Propagate SCSI error code from fnic_scsi_drv_init() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Test for memory allocation failure and return error code (John Meneghini) [RHEL-106419]
+- scsi: fnic: Return appropriate error code from failure of scsi drv init (John Meneghini) [RHEL-106419]
+- scsi: fnic: Return appropriate error code for mem alloc failure (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove always-true IS_FNIC_FCP_INITIATOR macro (John Meneghini) [RHEL-106419]
+- scsi: fnic: Fix use of uninitialized value in debug message (John Meneghini) [RHEL-106419]
+- scsi: fnic: Delete incorrect debugfs error handling (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unnecessary else to fix warning in FDLS FIP (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove extern definition from .c files (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unnecessary else and unnecessary break in FDLS (John Meneghini) [RHEL-106419]
+- scsi: fnic: Increment driver version (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support to handle port channel RSCN (John Meneghini) [RHEL-106419]
+- scsi: fnic: Code cleanup (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add stats and related functionality (John Meneghini) [RHEL-106419]
+- scsi: fnic: Modify fnic interfaces to use FDLS (John Meneghini) [RHEL-106419]
+- scsi: fnic: Modify IO path to use FDLS (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add functionality in fnic to support FDLS (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add and integrate support for FIP (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add and integrate support for FDMI (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add Cisco hardware model names (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support for unsolicited requests and responses (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support for target based solicited requests and responses (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support for fabric based solicited requests and responses (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add headers and definitions for FDLS (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace shost_printk() with dev_info()/dev_err() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Use vcalloc() instead of vmalloc() and memset(0) (John Meneghini) [RHEL-106419]
+- scsi: fnic: Move flush_work initialization out of if block (John Meneghini) [RHEL-106419]
+- scsi: fnic: Move fnic_fnic_flush_tx() to a work queue (John Meneghini) [RHEL-106419]
+- scsi: fnic: Convert snprintf() to sysfs_emit() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Clean up some inconsistent indenting (John Meneghini) [RHEL-106419]
+- scsi: fnic: unlock on error path in fnic_queuecommand() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Increment driver version (John Meneghini) [RHEL-106419]
+- scsi: fnic: Improve logs and add support for multiqueue (MQ) (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support for multiqueue (MQ) in fnic driver (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add support for multiqueue (MQ) in fnic_main.c (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove usage of host_lock (John Meneghini) [RHEL-106419]
+- scsi: fnic: Define stats to track multiqueue (MQ) IOs (John Meneghini) [RHEL-106419]
+- scsi: fnic: Modify ISRs to support multiqueue (MQ) (John Meneghini) [RHEL-106419]
+- scsi: fnic: Refactor and redefine fnic.h for multiqueue (John Meneghini) [RHEL-106419]
+- scsi: fnic: Get copy workqueue count and interrupt mode from config (John Meneghini) [RHEL-106419]
+- scsi: fnic: Rename wq_copy to hw_copy_wq (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add and improve log messages (John Meneghini) [RHEL-106419]
+- scsi: fnic: Add and use fnic number (John Meneghini) [RHEL-106419]
+- scsi: fnic: Modify definitions to sync with VIC firmware (John Meneghini) [RHEL-106419]
+- scsi: fnic: Return error if vmalloc() failed (John Meneghini) [RHEL-106419]
+- scsi: fnic: Clean up some inconsistent indenting (John Meneghini) [RHEL-106419]
+- scsi: fnic: Fix sg_reset success path (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unused functions fnic_scsi_host_start/end_tag() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace sgreset tag with max_tag_id (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace return codes in fnic_clean_pending_aborts() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Use vmalloc_array() and vcalloc() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Use vzalloc() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Refactor code in fnic probe to initialize SCSI layer (John Meneghini) [RHEL-106419]
+- scsi: fnic: Replace DMA mask of 64 bits with 47 bits (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove unneeded flush_workqueue() (John Meneghini) [RHEL-106419]
+- scsi: fnic: Remove redundant NULL check (John Meneghini) [RHEL-106419]
+- scsi: fnic: Stop using the SCSI pointer (John Meneghini) [RHEL-106419]
+- scsi: fnic: Fix a tracing statement (John Meneghini) [RHEL-106419]
+- scsi: fnic: Call scsi_done() directly (John Meneghini) [RHEL-106419]
+- Revert "driver core: Fix uevent_show() vs driver detach race" (Mark Langsdorf) [RHEL-85410]
+Resolves: RHEL-104561, RHEL-106419, RHEL-106420, RHEL-106604, RHEL-108274, RHEL-109492, RHEL-85410, RHEL-89050
+
+* Sat Aug 30 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.42.1.el9_6]
+- powerpc/pseries/iommu: memory notifier incorrectly adds TCEs for pmemory (Mamatha Inamdar) [RHEL-103015]
+- drm/framebuffer: Acquire internal references on GEM handles (José Expósito) [RHEL-106699] {CVE-2025-38449}
+- drm/gem: Acquire references on GEM handles for framebuffers (José Expósito) [RHEL-106699] {CVE-2025-38449}
+- drm/vkms: Fix use after free and double free on init error (CKI KWF BOT) [RHEL-99420] {CVE-2025-22097}
+- scsi: lpfc: Use memcpy() for BIOS version (Ewan D. Milne) [RHEL-105933] {CVE-2025-38332}
+Resolves: RHEL-103015, RHEL-105933, RHEL-106699, RHEL-99420
+
+* Thu Aug 28 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.41.1.el9_6]
+- powerpc/pseries/iommu: Fix kmemleak in TCE table userspace view (Mamatha Inamdar) [RHEL-107002]
+- net: ibmveth: make veth_pool_store stop hanging (Mamatha Inamdar) [RHEL-109494]
+- ibmveth: Always stop tx queues during close (Mamatha Inamdar) [RHEL-109494]
+- smb: client: fix race with concurrent opens in rename(2) (Paulo Alcantara) [RHEL-109723]
+- smb: client: fix race with concurrent opens in unlink(2) (Paulo Alcantara) [RHEL-109723]
+- smb: convert to ctime accessor functions (Paulo Alcantara) [RHEL-109723]
+- crypto: tegra - Fix IV usage for AES ECB (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Fix format specifier in tegra_sha_prep_cmd() (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Use HMAC fallback when keyslots are full (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Reserve keyslots to allocate dynamically (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Set IV to NULL explicitly for AES ECB (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Fix CMAC intermediate result handling (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Fix HASH intermediate result handling (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Transfer HASH init function to crypto engine (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - check return value for hash do_one_req (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - finalize crypto req on error (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Do not use fixed size buffers (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - Use separate buffer for setkey (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - remove unneeded crypto_engine_stop() call (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - remove redundant error check on ret (Nirmala Dalvi) [RHEL-107286]
+- crypto: tegra - do not transfer req when tegra init fails (Nirmala Dalvi) [RHEL-107286]
+- crypto: engine - Remove prepare/unprepare request (Nirmala Dalvi) [RHEL-107286]
+- udmabuf: fix a buf size overflow issue during udmabuf creation (CKI Backport Bot) [RHEL-99746] {CVE-2025-37803}
+Resolves: RHEL-107002, RHEL-107286, RHEL-109494, RHEL-109723, RHEL-99746
+
+* Wed Aug 27 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.40.1.el9_6]
+- idpf: convert control queue mutex to a spinlock (CKI Backport Bot) [RHEL-106054] {CVE-2025-38392}
+Resolves: RHEL-106054
+
+* Sat Aug 23 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.39.1.el9_6]
+- xfrm: interface: fix use-after-free after changing collect_md xfrm interface (CKI Backport Bot) [RHEL-109529] {CVE-2025-38500}
+- Merge: net: mana: Fix race of mana_hwc_post_rx_wqe and new hwc response [rhel-9.6.z] (Maxim Levitsky) [RHEL-58904]
+- s390/pci: Serialize device addition and removal (Mete Durlu) [RHEL-102036]
+- s390/pci: Allow re-add of a reserved but not yet removed device (Mete Durlu) [RHEL-102036]
+- s390/pci: Prevent self deletion in disable_slot() (Mete Durlu) [RHEL-102036]
+- s390/pci: Remove redundant bus removal and disable from zpci_release_device() (Mete Durlu) [RHEL-102036]
+- s390/pci: Fix duplicate pci_dev_put() in disable_slot() when PF has child VFs (Thomas Huth) [RHEL-102036] {CVE-2025-37946}
+- s390/pci: Fix missing check for zpci_create_device() error return (Mete Durlu) [RHEL-102036] {CVE-2025-37974}
+- s390/pci: Fix potential double remove of hotplug slot (Thomas Huth) [RHEL-102036] {CVE-2024-56699}
+- s390/pci: remove hotplug slot when releasing the device (Thomas Huth) [RHEL-102036]
+- s390/pci: introduce lock to synchronize state of zpci_dev's (Thomas Huth) [RHEL-102036]
+- s390/pci: rename lock member in struct zpci_dev (Thomas Huth) [RHEL-102036]
+- net/sched: Abort __tc_modify_qdisc if parent class does not exist (CKI Backport Bot) [RHEL-107895]
+- i40e: report VF tx_dropped with tx_errors instead of tx_discards (Dennis Chen) [RHEL-105137]
+- s390/pci: Fix zpci_bus_is_isolated_vf() for non-VFs (Mete Durlu) [RHEL-94815]
+- s390/pci: Fix handling of isolated VFs (CKI Backport Bot) [RHEL-85387]
+- s390/pci: Pull search for parent PF out of zpci_iov_setup_virtfn() (CKI Backport Bot) [RHEL-85387]
+- s390/pci: Fix SR-IOV for PFs initially in standby (CKI Backport Bot) [RHEL-85387]
+- tipc: Fix use-after-free in tipc_conn_close(). (CKI Backport Bot) [RHEL-106651] {CVE-2025-38464}
+- Revert "smb: client: fix TCP timers deadlock after rmmod" (Paulo Alcantara) [RHEL-106415] {CVE-2025-22077}
+- Revert "smb: client: Fix netns refcount imbalance causing leaks and use-after-free" (Paulo Alcantara) [RHEL-106415]
+- smb: client: Fix netns refcount imbalance causing leaks and use-after-free (Paulo Alcantara) [RHEL-106415]
+- watchdog/perf: properly initialize the turbo mode timestamp and rearm counter (David Arcari) [RHEL-103555]
+Resolves: RHEL-102036, RHEL-103555, RHEL-105137, RHEL-106415, RHEL-106651, RHEL-107895, RHEL-109529, RHEL-58904, RHEL-85387, RHEL-94815
+
+* Wed Aug 20 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.38.1.el9_6]
+- net/sched: ets: use old 'nbands' while purging unused classes (CKI Backport Bot) [RHEL-107537] {CVE-2025-38350}
+- net/sched: Always pass notifications when child class becomes empty (Ivan Vecera) [RHEL-93387] {CVE-2025-38350}
+- net_sched: ets: fix a race in ets_qdisc_change() (Ivan Vecera) [RHEL-107537] {CVE-2025-38107}
+- sch_htb: make htb_deactivate() idempotent (Ivan Vecera) [RHEL-93387] {CVE-2025-37953}
+- codel: remove sch->q.qlen check before qdisc_tree_reduce_backlog() (Ivan Vecera) [RHEL-93387] {CVE-2025-37798}
+- sch_qfq: make qfq_qlen_notify() idempotent (Ivan Vecera) [RHEL-93387] {CVE-2025-38350}
+- sch_drr: make drr_qlen_notify() idempotent (Ivan Vecera) [RHEL-93387] {CVE-2025-38350}
+- sch_htb: make htb_qlen_notify() idempotent (Ivan Vecera) [RHEL-93387] {CVE-2025-37932}
+- net_sched: hfsc: Fix a potential UAF in hfsc_dequeue() too (CKI Backport Bot) [RHEL-107630] {CVE-2025-37823}
+- i40e: fix MMIO write access to an invalid page in i40e_clear_hw (CKI Backport Bot) [RHEL-106046] {CVE-2025-38200}
+- vsock: Fix transport_* TOCTOU (CKI Backport Bot) [RHEL-106003] {CVE-2025-38461}
+- RDMA/iwcm: Fix use-after-free of work objects after cm_id destruction (CKI Backport Bot) [RHEL-104273] {CVE-2025-38211}
+Resolves: RHEL-104273, RHEL-106003, RHEL-106046, RHEL-107537, RHEL-107630, RHEL-93387
+
+* Sat Aug 16 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.37.1.el9_6]
+- ice: fix eswitch code memory leak in reset scenario (CKI Backport Bot) [RHEL-108152] {CVE-2025-38417}
+- ftrace: Clean up hash direct_functions on register failures (Gregory Bell) [RHEL-105151]
+- ethtool: Fix set RXNFC command with symmetric RSS hash (Mohammad Heib) [RHEL-103526]
+- drm/i915: Give i915 and xe each their own display tracepoints (Jocelyn Falempe) [RHEL-94419]
+Resolves: RHEL-103526, RHEL-105151, RHEL-108152, RHEL-94419
+
+* Wed Aug 13 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.36.1.el9_6]
+- udp: Fix memory accounting leak. (Xin Long) [RHEL-104091] {CVE-2025-22058}
+- net_sched: ets: Fix double list add in class with netem as child qdisc (CKI Backport Bot) [RHEL-104719] {CVE-2025-37914}
+- sch_ets: make est_qlen_notify() idempotent (Ivan Vecera) [RHEL-104719]
+Resolves: RHEL-104091, RHEL-104719
+
+* Sat Aug 09 2025 Patrick Talbert <ptalbert@redhat.com> [5.14.0-570.35.1.el9_6]
+- s390/dasd: Remove DMA alignment (CKI Backport Bot) [RHEL-91593]
+- s390/cpumf: Update CPU Measurement facility extended counter set support (CKI Backport Bot) [RHEL-103066]
+- s390/topology: Improve topology detection (CKI Backport Bot) [RHEL-92100]
+- s390/pai: export number of sysfs attribute files (CKI Backport Bot) [RHEL-87178]
+- s390/pai: fix attr_event_free upper limit for pai device drivers (CKI Backport Bot) [RHEL-87178]
+- powerpc/64s/radix/kfence: map __kfence_pool at page granularity (Mamatha Inamdar) [RHEL-92081]
+- wifi: rtw88: fix the 'para' buffer size to avoid reading out of bounds (CKI Backport Bot) [RHEL-103151] {CVE-2025-38159}
+- redhat: Mark kernel incompatible with xdp-tools<1.5.4 (Felix Maurer) [RHEL-101008]
+- bpf, test_run: Fix use-after-free issue in eth_skb_pkt_type() (CKI Backport Bot) [RHEL-101008] {CVE-2025-21867}
+- arm64: proton-pack: Add new CPUs 'k' values for branch mitigation (Waiman Long) [RHEL-100603]
+- arm64: bpf: Only mitigate cBPF programs loaded by unprivileged users (Waiman Long) [RHEL-100603] {CVE-2025-37963}
+- arm64: bpf: Add BHB mitigation to the epilogue for cBPF programs (Waiman Long) [RHEL-100603] {CVE-2025-37948}
+- arm64: proton-pack: Expose whether the branchy loop k value (Waiman Long) [RHEL-100603]
+- arm64: proton-pack: Expose whether the platform is mitigated by firmware (Waiman Long) [RHEL-100603]
+- arm64: insn: Add support for encoding DSB (Waiman Long) [RHEL-100603]
+- redhat/configs: Enable CONFIG_MITIGATION_ITS for x86 (Waiman Long) [RHEL-100603]
+- selftest/x86/bugs: Add selftests for ITS (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/ibt: Keep IBT disabled during alternative patching (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Align RETs in BHB clear sequence to avoid thunking (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Add support for RSB stuffing mitigation (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Add "vmexit" option to skip mitigation on some CPUs (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Enable Indirect Target Selection mitigation (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Add support for ITS-safe return thunk (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Add support for ITS-safe indirect thunk (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/its: Enumerate Indirect Target Selection (ITS) bug (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- Documentation: x86/bugs/its: Add ITS documentation (Waiman Long) [RHEL-100603 RHEL-92182] {CVE-2024-28956}
+- x86/bhi: Do not set BHI_DIS_S in 32-bit mode (Waiman Long) [RHEL-100603]
+- x86/bpf: Add IBHF call at end of classic BPF (Waiman Long) [RHEL-100603]
+- x86/bpf: Call branch history clearing sequence on exit (Waiman Long) [RHEL-100603]
+- arm64: errata: Assume that unknown CPUs _are_ vulnerable to Spectre BHB (Waiman Long) [RHEL-100603]
+- arm64: errata: Add QCOM_KRYO_4XX_GOLD to the spectre_bhb_k24_list (Waiman Long) [RHEL-100603]
+- x86/rfds: Exclude P-only parts from the RFDS affected list (Waiman Long) [RHEL-100603]
+- x86/cpu: Update x86_match_cpu() to also use cpu-type (Waiman Long) [RHEL-100603]
+- x86/cpu: Add cpu_type to struct x86_cpu_id (Waiman Long) [RHEL-100603]
+- x86/cpu: Shorten CPU matching macro (Waiman Long) [RHEL-100603]
+- x86/cpu: Fix the description of X86_MATCH_VFM_STEPS() (Waiman Long) [RHEL-100603]
+- selftests: Warn about skipped tests in result summary (Waiman Long) [RHEL-100603]
+- x86/cpu: Fix typo in x86_match_cpu()'s doc (Waiman Long) [RHEL-100603]
+- x86/cpu: Expose only stepping min/max interface (Waiman Long) [RHEL-100603]
+- x86/cpu: Add CPU type to struct cpuinfo_topology (Waiman Long) [RHEL-100603]
+- x86/cpufeatures: Add X86_FEATURE_AMD_HETEROGENEOUS_CORES (Waiman Long) [RHEL-100603]
+- x86/cpufeatures: Rename X86_FEATURE_FAST_CPPC to have AMD prefix (Waiman Long) [RHEL-100603]
+- tools/include: Sync x86 headers with the kernel sources (Waiman Long) [RHEL-100603]
+- selftests: ksft: Fix finished() helper exit code on skipped tests (Waiman Long) [RHEL-100603]
+- kselftest: Move ksft helper module to common directory (Waiman Long) [RHEL-100603]
+- platform/x86/intel/ifs: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- x86/platform/atom: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- cpufreq: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- x86/bugs: Add 'spectre_bhi=vmexit' cmdline option (Waiman Long) [RHEL-100603]
+- EDAC/skx: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- EDAC/i10nm: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- x86/cpu: Fix x86_match_cpu() to match just X86_VENDOR_INTEL (Waiman Long) [RHEL-100603]
+- x86/aperfmperf: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- x86/apic: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- x86/bugs: Switch to new Intel CPU model defines (Waiman Long) [RHEL-100603]
+- EDAC/i10nm: Add Intel Grand Ridge micro-server support (Waiman Long) [RHEL-100603]
+- Revert "sch_htb: make htb_qlen_notify() idempotent" (Patrick Talbert) [RHEL-108138]
+- Revert "sch_drr: make drr_qlen_notify() idempotent" (Patrick Talbert) [RHEL-108138]
+- Revert "sch_qfq: make qfq_qlen_notify() idempotent" (Patrick Talbert) [RHEL-108138]
+- Revert "codel: remove sch->q.qlen check before qdisc_tree_reduce_backlog()" (Patrick Talbert) [RHEL-108138]
+- Revert "sch_htb: make htb_deactivate() idempotent" (Patrick Talbert) [RHEL-108138]
+- Revert "net/sched: Always pass notifications when child class becomes empty" (Patrick Talbert) [RHEL-108138]
+Resolves: RHEL-100603, RHEL-101008, RHEL-103066, RHEL-103151, RHEL-108138, RHEL-87178, RHEL-91593, RHEL-92081, RHEL-92100, RHEL-92182
+
+* Wed Aug 06 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.34.1.el9_6]
+- i2c/designware: Fix an initialization issue (CKI Backport Bot) [RHEL-106625] {CVE-2025-38380}
+- tls: always refresh the queue when reading sock (CKI Backport Bot) [RHEL-106081] {CVE-2025-38471}
+- net: fix udp gso skb_segment after pull from frag_list (Guillaume Nault) [RHEL-103028] {CVE-2025-38124}
+- mm/hugetlb: fix huge_pmd_unshare() vs GUP-fast race (Rafael Aquini) [RHEL-101246] {CVE-2025-38085}
+- mm/hugetlb: unshare page tables during VMA split, not before (Rafael Aquini) [RHEL-101282] {CVE-2025-38084}
+- mm: fix copy_vma() error handling for hugetlb mappings (Rafael Aquini) [RHEL-101282]
+- Bluetooth: hci_core: Fix use-after-free in vhci_flush() (CKI Backport Bot) [RHEL-103256] {CVE-2025-38250}
+Resolves: RHEL-101246, RHEL-101282, RHEL-103028, RHEL-103256, RHEL-106081, RHEL-106625
+
+* Sat Aug 02 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.33.1.el9_6]
+- net/sched: Always pass notifications when child class becomes empty (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- sch_htb: make htb_deactivate() idempotent (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- codel: remove sch->q.qlen check before qdisc_tree_reduce_backlog() (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- sch_qfq: make qfq_qlen_notify() idempotent (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- sch_drr: make drr_qlen_notify() idempotent (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- sch_htb: make htb_qlen_notify() idempotent (CKI Backport Bot) [RHEL-93387] {CVE-2025-38350}
+- redhat: update BUILD_TARGET to rhel-9.6.0-z-test-pesign (Jan Stancek)
+- PCI: Use downstream bridges for distributing resources (Jennifer Berringer) [RHEL-102666]
+- PCI/ACS: Fix 'pci=config_acs=' parameter (Charles Mirabile) [RHEL-102652]
+- PCI: Fix pci_enable_acs() support for the ACS quirks (Charles Mirabile) [RHEL-102652]
+- Documentation: Fix pci=config_acs= example (Charles Mirabile) [RHEL-102652]
+- Revert "PCI: Wait for device readiness with Configuration RRS" (John W. Linville) [RHEL-94414]
+- bnxt_en: Skip MAC loopback selftest if it is unsupported by FW (CKI Backport Bot) [RHEL-82564]
+- bnxt_en: Skip PHY loopback ethtool selftest if unsupported by FW (CKI Backport Bot) [RHEL-82564]
+- wifi: ath12k: fix invalid access to memory (CKI Backport Bot) [RHEL-103219] {CVE-2025-38292}
+- crypto: algif_hash - fix double free in hash_accept (CKI Backport Bot) [RHEL-102235] {CVE-2025-38079}
+Resolves: RHEL-102235, RHEL-102652, RHEL-102666, RHEL-103219, RHEL-82564, RHEL-93387, RHEL-94414
+
+* Mon Jul 28 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.32.1.el9_6]
+- net_sched: hfsc: Address reentrant enqueue adding class to eltree twice (Davide Caratti) [RHEL-97522] {CVE-2025-38001 CVE-2025-37890}
+- sch_hfsc: Fix qlen accounting bug when using peek in hfsc_enqueue() (Davide Caratti) [RHEL-97522] {CVE-2025-38000}
+- net_sched: hfsc: Fix a UAF vulnerability in class with netem as child qdisc (Davide Caratti) [RHEL-97522] {CVE-2025-37890}
+- sch_hfsc: make hfsc_qlen_notify() idempotent (Ivan Vecera) [RHEL-97522]
+- HID: intel-ish-hid: Fix use-after-free issue in ishtp_hid_remove() (CKI Backport Bot) [RHEL-98847] {CVE-2025-21928}
+- HID: intel-ish-hid: Fix use-after-free issue in hid_ishtp_cl_remove() (CKI Backport Bot) [RHEL-98871] {CVE-2025-21929}
+Resolves: RHEL-97522, RHEL-98847, RHEL-98871
+
+* Sat Jul 26 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.31.1.el9_6]
+- Bluetooth: btusb: avoid NULL pointer dereference in skb_dequeue() (David Marlin) [RHEL-95324] {CVE-2025-37918}
+- memstick: rtsx_usb_ms: Fix slab-use-after-free in rtsx_usb_ms_drv_remove (Desnes Nunes) [RHEL-99029] {CVE-2025-22020}
+- misc/vmw_vmci: fix an infoleak in vmci_host_do_receive_datagram() (John W. Linville) [RHEL-97499] {CVE-2022-49788}
+- net: tipc: fix refcount warning in tipc_aead_encrypt (Xin Long) [RHEL-103087]
+- net/tipc: fix slab-use-after-free Read in tipc_aead_encrypt_done (CKI Backport Bot) [RHEL-103087] {CVE-2025-38052}
+- md/raid1: Add check for missing source disk in process_checks() (CKI Backport Bot) [RHEL-97439]
+- net/sched: fix use-after-free in taprio_dev_notifier (CKI Backport Bot) [RHEL-101317] {CVE-2025-38087}
+- padata: avoid UAF for reorder_work (Rafael Aquini) [RHEL-97031] {CVE-2025-21727 CVE-2025-21726}
+- padata: fix UAF in padata_reorder (Rafael Aquini) [RHEL-97031] {CVE-2025-21727}
+- padata: add pd get/put refcnt helper (Rafael Aquini) [RHEL-97031] {CVE-2025-21727}
+- padata: fix sysfs store callback check (Rafael Aquini) [RHEL-97031] {CVE-2025-21727}
+- padata: Clean up in padata_do_multithreaded() (Rafael Aquini) [RHEL-97031] {CVE-2025-21727}
+- platform/x86: dell_rbu: Fix list usage (David Arcari) [RHEL-100908]
+- cifs: Fix integer overflow while processing closetimeo mount option (CKI Backport Bot) [RHEL-87900] {CVE-2025-21962}
+Resolves: RHEL-100908, RHEL-101317, RHEL-103087, RHEL-87900, RHEL-95324, RHEL-97031, RHEL-97439, RHEL-97499, RHEL-99029
+
 * Thu Jul 24 2025 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.30.1.el9_6]
 - net_sched: hfsc: Fix a UAF vulnerability in class handling (Davide Caratti) [RHEL-95853] {CVE-2025-37797}
 Resolves: RHEL-95853
