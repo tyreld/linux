@@ -24,6 +24,11 @@
  * @pin_refs:		stores pins registered within a dpll
  * @refcount:		refcount
  * @registration_list:	list of registered ops and priv data of dpll owners
+ *
+ * RHEL: The content of the structure is invisible for modules and also
+ * all its instances are allocated by DPLL core so it is safe to modify this
+ * structure but RH_KABI_EXTEND macro has to be used to avoid kABI checker
+ * errors.
  **/
 struct dpll_device {
 	u32 id;
@@ -44,10 +49,15 @@ struct dpll_device {
  * @module:		module of creator
  * @dpll_refs:		hold referencees to dplls pin was registered with
  * @parent_refs:	hold references to parent pins pin was registered with
+ * @ref_sync_pins:	hold references to pins for Reference SYNC feature
  * @prop:		pin properties copied from the registerer
- * @rclk_dev_name:	holds name of device when pin can recover clock from it
  * @refcount:		refcount
  * @rcu:		rcu_head for kfree_rcu()
+ *
+ * RHEL: The content of the structure is invisible for modules and also
+ * all its instances are allocated by DPLL core so it is safe to modify this
+ * structure but RH_KABI_EXTEND macro has to be used to avoid kABI checker
+ * errors.
  **/
 struct dpll_pin {
 	u32 id;
@@ -59,6 +69,7 @@ struct dpll_pin {
 	struct dpll_pin_properties prop;
 	refcount_t refcount;
 	struct rcu_head rcu;
+	RH_KABI_EXTEND(struct xarray ref_sync_pins)
 };
 
 /**

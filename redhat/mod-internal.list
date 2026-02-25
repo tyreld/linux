@@ -103,3 +103,4 @@ ptp_mock
 usbip-core
 usbip-host
 vhci-hcd
+packing_test
