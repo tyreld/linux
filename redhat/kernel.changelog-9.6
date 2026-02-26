@@ -1,3 +1,26 @@
+* Tue Feb 17 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.92.1.el9_6]
+- scsi: mpi3mr: Synchronous access b/w reset and tm thread for reply queue (Chandrakanth Patil) [RHEL-132218] {CVE-2025-37861}
+Resolves: RHEL-132218
+
+* Sat Feb 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.91.1.el9_6]
+- io_uring/sqpoll: don't put task_struct on tctx setup failure (Jeff Moyer) [RHEL-137990]
+- io_uring: consistently use rcu semantics with sqpoll thread (Jeff Moyer) [RHEL-137990]
+- io_uring: fix use-after-free of sq->thread in __io_uring_show_fdinfo() (Jeff Moyer) [RHEL-137990] {CVE-2025-38106}
+- io_uring/sqpoll: fix sqpoll error handling races (Jeff Moyer) [RHEL-137990]
+- io_uring/sqpoll: annotate debug task == current with data_race() (Jeff Moyer) [RHEL-137990]
+- NFS: remove revoked delegation from server's delegation list (CKI Backport Bot) [RHEL-134236]
+Resolves: RHEL-134236, RHEL-137990
+
+* Thu Feb 12 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.90.1.el9_6]
+- ice: PTP: fix missing timestamps on E825 hardware (CKI Backport Bot) [RHEL-148165]
+- dpll: expose fractional frequency offset in ppt (Ivan Vecera) [RHEL-146356]
+- dpll: zl3073x: Implement device mode setting support (Ivan Vecera) [RHEL-147458]
+- dpll: add dpll_device op to set working mode (Ivan Vecera) [RHEL-147458]
+- dpll: add dpll_device op to get supported modes (Ivan Vecera) [RHEL-147458]
+- squashfs: fix memory leak in squashfs_fill_super (CKI Backport Bot) [RHEL-138017] {CVE-2025-38415}
+- Squashfs: check return result of sb_min_blocksize (CKI Backport Bot) [RHEL-138017] {CVE-2025-38415}
+Resolves: RHEL-138017, RHEL-146356, RHEL-147458, RHEL-148165
+
 * Tue Feb 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.89.1.el9_6]
 - eventpoll: don't decrement ep refcount while still holding the ep mutex (CKI Backport Bot) [RHEL-138034] {CVE-2025-38349}
 - usb: core: config: Prevent OOB read in SS endpoint companion parsing (CKI Backport Bot) [RHEL-137366] {CVE-2025-39760}
