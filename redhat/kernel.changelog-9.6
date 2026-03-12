@@ -1,3 +1,22 @@
+* Tue Mar 03 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.96.1.el9_6]
+- dm: fix dm_blk_report_zones (CKI Backport Bot) [RHEL-137951] {CVE-2025-38141}
+- netfilter: nft_tunnel: fix geneve_opt type confusion addition (CKI KWF BOT) [RHEL-141477] {CVE-2025-22056}
+- RDMA/rxe: Fix slab-use-after-free Read in rxe_queue_cleanup bug (CKI Backport Bot) [RHEL-137068] {CVE-2025-38024}
+- x86/tdx: Fix "in-kernel MMIO" check (Vitaly Kuznetsov) [RHEL-131698] {CVE-2024-47727}
+Resolves: RHEL-131698, RHEL-137068, RHEL-137951, RHEL-141477
+
+* Thu Feb 26 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.95.1.el9_6]
+- i40e: validate ring_len parameter against hardware-specific values (Arif Badar) [RHEL-141721]
+- mm/hugetlb: ignore hugepage kernel args if hugepages are unsupported (CKI Backport Bot) [RHEL-144088]
+- md/md-bitmap: fix GPF in bitmap_get_stats() (Nigel Croxon) [RHEL-118895]
+- md/md-bitmap: fix stats collection for external bitmaps (Nigel Croxon) [RHEL-118895]
+- md/md-bitmap: Synchronize bitmap_get_stats() with bitmap lifetime (Nigel Croxon) [RHEL-118895]
+- md/raid1: fix data lost for writemostly rdev (CKI Backport Bot) [RHEL-143623]
+- net: af_can: do not leave a dangling sk pointer in can_create() (CKI KWF BOT) [RHEL-141464] {CVE-2024-56603}
+- page_pool: Fix use-after-free in page_pool_recycle_in_ring (CKI Backport Bot) [RHEL-137842] {CVE-2025-38129}
+- drm/xe: Make dma-fences compliant with the safe access rules (Marc Milgram) [RHEL-122267] {CVE-2025-38703}
+Resolves: RHEL-118895, RHEL-122267, RHEL-137842, RHEL-141464, RHEL-141721, RHEL-143623, RHEL-144088
+
 * Tue Feb 24 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.94.1.el9_6]
 - bpf, sockmap: Avoid using sk_socket after free when sending (Piyush Thange) [RHEL-137960] {CVE-2025-38154}
 Resolves: RHEL-137960
