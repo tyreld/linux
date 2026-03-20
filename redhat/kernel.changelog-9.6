@@ -1,3 +1,22 @@
+* Sat Mar 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.98.1.el9_6]
+- sctp: avoid NULL dereference when chunk data buffer is missing (CKI KWF BOT) [RHEL-150190] {CVE-2025-40240}
+- perf test: Ensure lock contention using pipe mode (Michael Petlan) [RHEL-141703]
+- svcrdma: use rc_pageoff for memcpy byte offset (CKI Backport Bot) [RHEL-142789] {CVE-2025-68811}
+Resolves: RHEL-141703, RHEL-142789, RHEL-150190
+
+* Thu Mar 05 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.97.1.el9_6]
+- exfat: fix double free in delayed_free (CKI KWF BOT) [RHEL-146402] {CVE-2025-38206}
+- ipv6: BUG() in pskb_expand_head() as part of calipso_skbuff_setattr() (CKI Backport Bot) [RHEL-143543] {CVE-2025-71085}
+- RDMA/rxe: Fix the qp flush warnings in req (CKI KWF BOT) [RHEL-141452] {CVE-2024-53229}
+- inetpeer: do not get a refcount in inet_getpeer() (CKI Backport Bot) [RHEL-116120]
+- inetpeer: update inetpeer timestamp in inet_getpeer() (CKI Backport Bot) [RHEL-116120]
+- inetpeer: remove create argument of inet_getpeer() (CKI Backport Bot) [RHEL-116120]
+- inetpeer: remove create argument of inet_getpeer_v[46]() (CKI Backport Bot) [RHEL-116120]
+- ipv4/route: avoid unused-but-set-variable warning (CKI Backport Bot) [RHEL-116120]
+- Set fc_nlinfo in nh_create_ipv4, nh_create_ipv6 (Guillaume Nault) [RHEL-138492]
+- uprobes: Fix race in uprobe_free_utask (Jay Shin) [RHEL-133871]
+Resolves: RHEL-116120, RHEL-133871, RHEL-138492, RHEL-141452, RHEL-143543, RHEL-146402
+
 * Tue Mar 03 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.96.1.el9_6]
 - dm: fix dm_blk_report_zones (CKI Backport Bot) [RHEL-137951] {CVE-2025-38141}
 - netfilter: nft_tunnel: fix geneve_opt type confusion addition (CKI KWF BOT) [RHEL-141477] {CVE-2025-22056}
