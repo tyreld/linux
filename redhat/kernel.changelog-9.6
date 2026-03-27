@@ -1,3 +1,14 @@
+* Tue Mar 17 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.100.1.el9_6]
+- bridge: mcast: Fix use-after-free during router port configuration (CKI Backport Bot) [RHEL-138431] {CVE-2025-38248}
+Resolves: RHEL-138431
+
+* Thu Mar 12 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.99.1.el9_6]
+- s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP (Marc Milgram) [RHEL-137202]
+- s390: mm: add stub for hugetlb_optimize_vmemmap_key (Luiz Capitulino) [RHEL-137202]
+- dpll: zl3073x: Fix output pin phase adjustment sign (CKI Backport Bot) [RHEL-149763]
+- macvlan: fix possible UAF in macvlan_forward_source() (CKI Backport Bot) [RHEL-144124] {CVE-2026-23001}
+Resolves: RHEL-137202, RHEL-144124, RHEL-149763
+
 * Sat Mar 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.98.1.el9_6]
 - sctp: avoid NULL dereference when chunk data buffer is missing (CKI KWF BOT) [RHEL-150190] {CVE-2025-40240}
 - perf test: Ensure lock contention using pipe mode (Michael Petlan) [RHEL-141703]
