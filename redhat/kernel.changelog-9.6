@@ -1,3 +1,32 @@
+* Mon Apr 06 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.106.1.el9_6]
+- selftests: kvm: try getting XFD and XSAVE state out of sync (CKI Backport Bot) [RHEL-141812]
+- selftests: kvm: replace numbering of sync points with actions (CKI Backport Bot) [RHEL-141812]
+- x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1 (CKI Backport Bot) [RHEL-141812]
+Resolves: RHEL-141812
+
+* Sat Mar 28 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.105.1.el9_6]
+- netfilter: nf_tables: fix use-after-free in nf_tables_addchain() (Siva Adavi) [RHEL-153268] {CVE-2026-23231}
+- net: mana: Reduce waiting time if HWC not responding (Maxim Levitsky) [RHEL-151606]
+Resolves: RHEL-151606, RHEL-153268
+
+* Thu Mar 26 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.104.1.el9_6]
+- KVM: arm64: Hide ID_AA64MMFR2_EL1.NV from guest and userspace (Donald Dutile) [RHEL-134766]
+- nvme/ioctl: don't warn on vectorized uring_cmd with fixed buffer (Maurizio Lombardi) [RHEL-109041]
+- nvme-ioctl: fix leaked requests on mapping error (Maurizio Lombardi) [RHEL-109041]
+- net: atm: fix /proc/net/atm/lec handling (Siva Adavi) [RHEL-146426] {CVE-2025-38180}
+- net: atm: add lec_mutex (Siva Adavi) [RHEL-146426] {CVE-2025-38180}
+- perf jitdump: Add sym/str-tables to build-ID generation (Michael Petlan) [RHEL-139921]
+- perf genelf: Fix NO_LIBDW=1 build (Michael Petlan) [RHEL-139921]
+- perf genelf: Remove libcrypto dependency and use built-in sha1() (Michael Petlan) [RHEL-139921]
+- perf util: add a basic SHA-1 implementation (Michael Petlan) [RHEL-139921]
+- driver core: fix potential NULL pointer dereference in dev_uevent() (Mark Langsdorf) [RHEL-123913]
+- driver core: introduce device_set_driver() helper (Mark Langsdorf) [RHEL-123913]
+- Revert "drivers: core: synchronize really_probe() and dev_uevent()" (Mark Langsdorf) [RHEL-123913]
+- net: bonding: update the slave array for broadcast mode (Hangbin Liu) [RHEL-132922]
+- net: bonding: add broadcast_neighbor netlink option (Hangbin Liu) [RHEL-132922]
+- net: bonding: add broadcast_neighbor option for 802.3ad (Hangbin Liu) [RHEL-132922]
+Resolves: RHEL-109041, RHEL-123913, RHEL-132922, RHEL-134766, RHEL-139921, RHEL-146426
+
 * Tue Mar 24 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.103.1.el9_6]
 - mlxsw: spectrum_mr: Fix use-after-free when updating multicast route stats (CKI Backport Bot) [RHEL-143193] {CVE-2025-68800}
 Resolves: RHEL-143193
