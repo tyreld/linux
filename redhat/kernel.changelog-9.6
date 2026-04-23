@@ -1,3 +1,29 @@
+* Sat Apr 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.108.1.el9_6]
+- ice: fix U.FL pin state set affecting paired SMA pin (Petr Oros) [RHEL-162177]
+- ice: fix PTP timestamping broken by SyncE code on E825C (Petr Oros) [RHEL-162180]
+- ice: fix missing TX timestamps interrupts on E825 devices (CKI Backport Bot) [RHEL-162183]
+- rxrpc: Fix recvmsg() unconditional requeue (Arif Badar) [RHEL-147229] {CVE-2026-23066}
+Resolves: RHEL-147229, RHEL-162177, RHEL-162180, RHEL-162183
+
+* Fri Apr 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.107.1.el9_6]
+- redhat: conflict with unsupported shim on x86/aarch64 (Vitaly Kuznetsov) [RHEL-162191]
+- mm/damon/sysfs: cleanup attrs subdirs on context dir setup failure (CKI Backport Bot) [RHEL-150476] {CVE-2026-23144}
+- bonding: fix use-after-free due to enslave fail after slave array update (Arif Badar) [RHEL-152379] {CVE-2026-23171}
+- scsi: target: iscsi: Fix use-after-free in iscsit_dec_session_usage_count() (CKI KWF BOT) [RHEL-150421] {CVE-2026-23193}
+- net/sched: cls_u32: use skb_header_pointer_careful() (CKI Backport Bot) [RHEL-150402] {CVE-2026-23204}
+- net: add skb_header_pointer_careful() helper (CKI Backport Bot) [RHEL-150402] {CVE-2026-23204}
+- Bluetooth: MGMT: Fix memory leak in set_ssp_complete (David Marlin) [RHEL-150146]
+- Bluetooth: hci_uart: fix null-ptr-deref in hci_uart_write_work (David Marlin) [RHEL-150146]
+- Bluetooth: btusb: revert use of devm_kzalloc in btusb (David Marlin) [RHEL-150146]
+- Bluetooth: hci_uart: Fix another race during initialization (David Marlin) [RHEL-150146]
+- Bluetooth: btusb: reorder cleanup in btusb_disconnect to avoid UAF (David Marlin) [RHEL-150146]
+- Bluetooth: hci_uart: fix race during initialization (David Marlin) [RHEL-150146]
+- redhat/configs: Enable early lockdown for Arm (CKI Backport Bot) [RHEL-129495]
+- arm64: add early lockdown for secure boot (CKI Backport Bot) [RHEL-129495]
+- efi: pass secure boot mode to kernel proper (CKI Backport Bot) [RHEL-129495]
+- netfilter: nf_tables: fix inverted genmask check in nft_map_catchall_activate() (CKI Backport Bot) [RHEL-149747] {CVE-2026-23111}
+Resolves: RHEL-129495, RHEL-149747, RHEL-150146, RHEL-150402, RHEL-150421, RHEL-150476, RHEL-152379, RHEL-162191
+
 * Mon Apr 06 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.106.1.el9_6]
 - selftests: kvm: try getting XFD and XSAVE state out of sync (CKI Backport Bot) [RHEL-141812]
 - selftests: kvm: replace numbering of sync points with actions (CKI Backport Bot) [RHEL-141812]
