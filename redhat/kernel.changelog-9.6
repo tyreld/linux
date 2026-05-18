@@ -1,3 +1,59 @@
+* Mon May 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.114.1.el9_6]
+- redhat/configs: enable CONFIG_SCLP_OFB for s390x (CKI KWF BOT) [RHEL-172925]
+- x86/kexec: Copy ACPI root pointer address from config table (Jay Shin) [RHEL-168730]
+Resolves: RHEL-168730, RHEL-172925
+
+* Sun May 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.113.1.el9_6]
+- xfrm: esp: avoid in-place decrypt on shared skb frags (CKI Backport Bot) [RHEL-174562] {CVE-2026-43284}
+Resolves: RHEL-174562
+
+* Mon May 04 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.112.1.el9_6]
+- crypto: algif_aead - snapshot IV for async AEAD requests (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: algif_aead - Fix minimum RX size check for decryption (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: authencesn - reject short ahash digests during instance creation (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: authencesn - Fix src offset when decrypting in-place (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: authencesn - Do not place hiseq at end of dst for out-of-place decryption (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: authencesn - reject too-short AAD (assoclen<8) to match ESP/ESN spec (Herbert Xu) [RHEL-172197] {CVE-2026-23060}
+- crypto: af_alg - Fix page reassignment overflow in af_alg_pull_tsgl (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: af_alg - limit RX SG extraction by receive buffer budget (Herbert Xu) [RHEL-172197] {CVE-2026-31677}
+- crypto: algif_aead - Revert to operating out-of-place (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- crypto: af-alg - fix NULL pointer dereference in scatterwalk (Herbert Xu) [RHEL-172197] {CVE-2026-31431}
+- can: raw: fix ro->uniq use-after-free in raw_rcv() (CKI Backport Bot) [RHEL-170757] {CVE-2026-31532}
+- scsi: storvsc: Handle PERSISTENT_RESERVE_IN truncation for Hyper-V vFC (Vitaly Kuznetsov) [RHEL-171377]
+- scsi: storvsc: Process unsupported MODE_SENSE_10 (Vitaly Kuznetsov) [RHEL-171377]
+-  Add NVIDIA Jetson and Bluefield signing keys for OOT modules (Enrique Belarte Luque) [RHEL-170934]
+- s390/pci: Avoid deadlock between PCI error recovery and mlx5 crdump (CKI KWF BOT) [RHEL-166857]
+- KVM: x86/mmu: Drop/zap existing present SPTE even when creating an MMIO SPTE (Paolo Bonzini) [RHEL-153720] {CVE-2026-23401}
+- dpll: zl3073x: Remove redundant cleanup in devm_dpll_init() (CKI Backport Bot) [RHEL-164440]
+- dpll: zl3073x: fix REF_PHASE_OFFSET_COMP register width for some chip IDs (CKI Backport Bot) [RHEL-164440]
+- dpll: zl3073x: Fix ref frequency setting (CKI Backport Bot) [RHEL-164440]
+- dpll: zl3073x: Include current frequency in supported frequencies list (CKI Backport Bot) [RHEL-164440]
+- dpll: zl3073x: Add output pin frequency helper (CKI Backport Bot) [RHEL-164440]
+- RDMA/umad: Reject negative data_len in ib_umad_write (CKI Backport Bot) [RHEL-156876] {CVE-2026-23243}
+- ionic: fix persistent MAC address override on PF (Mohammad Heib) [RHEL-158205]
+- ice: fix page leak for zero-size Rx descriptors (CKI Backport Bot) [RHEL-154093]
+Resolves: RHEL-153720, RHEL-154093, RHEL-156876, RHEL-158205, RHEL-164440, RHEL-166857, RHEL-170757, RHEL-170934, RHEL-171377, RHEL-172197
+
+* Thu Apr 23 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.111.1.el9_6]
+- scsi: qla2xxx: Fix improper freeing of purex item (CKI Backport Bot) [RHEL-159221] {CVE-2025-68741}
+- nfsd: fix UAF when access ex_uuid or ex_stats (Olga Kornievskaia) [RHEL-141451] {CVE-2024-53216}
+- SUNRPC: no need get cache ref when protected by rcu (Olga Kornievskaia) [RHEL-141451] {CVE-2024-53216}
+- nfsd: no need get cache ref when protected by rcu (Olga Kornievskaia) [RHEL-141451] {CVE-2024-53216}
+- SUNRPC: introduce cache_check_rcu to help check in rcu context (Olga Kornievskaia) [RHEL-141451] {CVE-2024-53216}
+- RDMA/core: Fix ENODEV error for iWARP test over vlan (CKI Backport Bot) [RHEL-128545]
+- cifs: Fix deadlock in cifs_writepages during reconnect (Paulo Alcantara) [RHEL-134233]
+Resolves: RHEL-128545, RHEL-134233, RHEL-141451, RHEL-159221
+
+* Sat Apr 18 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.110.1.el9_6]
+- nfsd: fix heap overflow in NFSv4.0 LOCK replay cache (Deepakkumar Karn) [RHEL-167015] {CVE-2026-31402}
+- crypto: iaa - Optimize rebalance_wq_table() (Jay Shin) [RHEL-137271]
+Resolves: RHEL-137271, RHEL-167015
+
+* Thu Apr 16 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.109.1.el9_6]
+- iavf: fix reset_task for early reset event (Michal Schmidt) [RHEL-160946]
+- migrate: correct lock ordering for hugetlb file folios (CKI KWF BOT) [RHEL-147265] {CVE-2026-23097}
+Resolves: RHEL-147265, RHEL-160946
+
 * Sat Apr 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.108.1.el9_6]
 - ice: fix U.FL pin state set affecting paired SMA pin (Petr Oros) [RHEL-162177]
 - ice: fix PTP timestamping broken by SyncE code on E825C (Petr Oros) [RHEL-162180]
