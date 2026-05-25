@@ -1,3 +1,25 @@
+* Tue May 19 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.116.1.el9_6]
+- net: skbuff: propagate shared-frag marker through frag-transfer helpers (Sabrina Dubroca) [RHEL-176208] {CVE-2026-46300}
+- net: move skb_gro_receive_list from udp to core (Sabrina Dubroca) [RHEL-176208] {CVE-2026-46300}
+- net: skbuff: preserve shared-frag marker during coalescing (Sabrina Dubroca) [RHEL-176208] {CVE-2026-46300}
+- ptrace: slightly saner 'get_dumpable()' logic (Ricardo Robaina) [RHEL-176463] {CVE-2026-46333}
+Resolves: RHEL-176208, RHEL-176463
+
+* Thu May 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.115.1.el9_6]
+- ice: add dpll peer notification for paired SMA and U.FL pins (Petr Oros) [RHEL-171827]
+- dpll: export __dpll_pin_change_ntf() for use under dpll_lock (Petr Oros) [RHEL-171827]
+- ice: fix NULL pointer dereference in ice_reset_all_vfs() (Petr Oros) [RHEL-172255]
+- ice: fix SMA and U.FL pin state changes affecting paired pin (Petr Oros) [RHEL-171827]
+- Revert "ice: fix U.FL pin state set affecting paired SMA pin" (Petr Oros) [RHEL-171827]
+- ice: fix ice_ptp_read_tx_hwtstamp_status_eth56g (Petr Oros) [RHEL-170699]
+- ice: fix ready bitmap check for non-E822 devices (Petr Oros) [RHEL-170699]
+- ice: perform PHY soft reset for E825C ports at initialization (Petr Oros) [RHEL-170699]
+- ice: fix timestamp interrupt configuration for E825C (Petr Oros) [RHEL-170699]
+- dm-thin: fix metadata refcount underflow (Benjamin Marzinski) [RHEL-169632]
+- xfs: set max_agbno to allow sparse alloc of last full inode chunk (CKI Backport Bot) [RHEL-142599]
+- mm/uffd: add missing pte_mkdirty() to mfill_atomic_install_pte() (CKI Backport Bot) [RHEL-142997]
+Resolves: RHEL-142599, RHEL-142997, RHEL-169632, RHEL-170699, RHEL-171827, RHEL-172255
+
 * Mon May 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.114.1.el9_6]
 - redhat/configs: enable CONFIG_SCLP_OFB for s390x (CKI KWF BOT) [RHEL-172925]
 - x86/kexec: Copy ACPI root pointer address from config table (Jay Shin) [RHEL-168730]

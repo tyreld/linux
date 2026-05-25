@@ -912,6 +912,9 @@ struct task_struct {
 	unsigned			sched_contributes_to_load:1;
 	unsigned			sched_migrated:1;
 
+	/* Save user-dumpable when mm goes away */
+	RH_KABI_FILL_HOLE(unsigned user_dumpable:1)
+
 	/* Force alignment to the next boundary: */
 	unsigned			:0;
 
