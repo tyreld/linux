@@ -367,14 +367,148 @@ static int ibmvfc_nvme_fcp_io(struct nvme_fc_local_port *lport,
 	return rc;
 }
 
+static void ibmvfc_nvme_abort_done(struct ibmvfc_event *evt)
+{
+	struct nvmefc_fcp_req *abort_req = evt->fcp_req;
+	struct ibmvfc_cmd *vfc_cmd = &evt->xfer_iu->cmd;
+	struct nvme_fc_ersp_iu *ersp = (struct nvme_fc_ersp_iu *)abort_req->rspaddr;
+	struct nvme_completion *cqe = &ersp->cqe;
+	struct nvme_command *sqe = &((struct nvme_fc_cmd_iu *)abort_req->cmdaddr)->sqe;
+
+	ibmvfc_dbg(evt->vhost, "nvme_abort_done: (%x:%x)\n",
+		   be16_to_cpu(vfc_cmd->status), be16_to_cpu(vfc_cmd->error));
+
+	abort_req->status = 0;
+	if (!vfc_cmd->status) {
+		abort_req->rcv_rsplen = NVME_FC_SIZEOF_ZEROS_RSP;
+	} else if (be16_to_cpu(vfc_cmd->status) & IBMVFC_FC_NVME_STATUS) {
+		abort_req->rcv_rsplen = sizeof(struct nvme_fc_ersp_iu);
+		if (be16_to_cpu(vfc_cmd->error) & IBMVFC_NVMS_VALID_NODMA_CQE) {
+			cqe->command_id = sqe->common.command_id;
+		}
+	} else {
+		abort_req->status = -EIO;
+	}
+
+	abort_req->done(abort_req);
+	ibmvfc_free_event(evt);
+}
+
 static void ibmvfc_nvme_fcp_abort(struct nvme_fc_local_port *lport,
 				  struct nvme_fc_remote_port *rport,
 				  void *hw_queue_handle,
 				  struct nvmefc_fcp_req *abort_req)
 {
 	struct ibmvfc_host *vhost = lport->private;
+	struct ibmvfc_event *abt_evt = abort_req->private;
+	struct ibmvfc_target *tgt = rport->private;
+	struct ibmvfc_nvme_qhandle *qhandle = hw_queue_handle;
+	struct ibmvfc_event *tmf_evt, *abort_evt;
+	struct ibmvfc_tmf *tmf;
+	struct ibmvfc_cmd *vfc_cmd;
+	struct nvme_fc_cmd_iu *cmdiu;
+	struct nvme_command *sqe;
+	union ibmvfc_iu rsp;
+	u16 status;
+	int rc;
 
-	ibmvfc_dbg(vhost, "nvme_fcp_abort\n");
+	ibmvfc_dbg(vhost, "nvme_fcp_abort: rport DID 0x%06x\n", rport->port_id);
+
+	/* Validate pointers - timing races can occur during teardown */
+	if (!abt_evt || !tgt || !qhandle)
+		return;
+
+	/*
+	 * Step 1: Send NVMF_CANCEL MAD to VIOS and wait for completion
+	 * This tells VIOS to cancel the command from its queues
+	 */
+	tmf_evt = ibmvfc_get_event(qhandle->queue);
+	if (!tmf_evt) {
+		ibmvfc_dbg(vhost, "Failed to allocate event for NVMe cancel MAD\n");
+		return;
+	}
+
+	kref_get(&tgt->kref);
+	ibmvfc_init_event(tmf_evt, ibmvfc_sync_nvme_completion, IBMVFC_MAD_FORMAT);
+	tmf_evt->sync_iu = &rsp;
+
+	/* Initialize NVMF_CANCEL MAD */
+	tmf = &tmf_evt->iu.tmf;
+	memset(tmf, 0, sizeof(*tmf));
+	tmf->common.version = cpu_to_be32(2);
+	tmf->common.opcode = cpu_to_be32(IBMVFC_NVMF_TMF_MAD);
+	tmf->common.length = cpu_to_be16(sizeof(*tmf));
+	tmf->target_wwpn = cpu_to_be64(tgt->wwpn);
+	tmf->scsi_id = cpu_to_be64(tgt->scsi_id);
+	tmf->assoc_id = cpu_to_be64(tgt->assoc_id);
+	tmf->flags = cpu_to_be32(IBMVFC_TMF_NVMF_ASSOC);
+
+	/* Suppress ABTS if host is not in active state */
+	if (vhost->state != IBMVFC_ACTIVE)
+		tmf->flags |= cpu_to_be32(IBMVFC_TMF_SUPPRESS_ABTS);
+
+	tmf->cancel_key = cpu_to_be32((u64)abt_evt);
+	tmf->my_cancel_key = cpu_to_be32((u64)tmf_evt);
+
+	init_completion(&tmf_evt->comp);
+
+	/* Send NVMF_CANCEL MAD and wait for completion */
+	rc = ibmvfc_send_event(tmf_evt, vhost, default_timeout);
+	if (rc) {
+		ibmvfc_dbg(vhost, "Failed to send NVMe cancel MAD. rc=%d\n", rc);
+		ibmvfc_free_event(tmf_evt);
+		kref_put(&tgt->kref, ibmvfc_release_tgt);
+		return;
+	}
+
+	wait_for_completion(&tmf_evt->comp);
+	status = be16_to_cpu(rsp.mad_common.status);
+	ibmvfc_free_event(tmf_evt);
+
+	if (status != IBMVFC_MAD_SUCCESS) {
+		ibmvfc_dbg(vhost, "NVMF_CANCEL MAD failed with status %d\n", status);
+		kref_put(&tgt->kref, ibmvfc_release_tgt);
+		return;
+	}
+
+	/*
+	 * Step 2: Build and send the NVMe Abort command over the fabric
+	 * This is the actual NVMe Admin Abort command per NVMe spec
+	 */
+	abort_evt = ibmvfc_get_event(qhandle->queue);
+	if (!abort_evt) {
+		ibmvfc_dbg(vhost, "Failed to allocate event for NVMe abort command\n");
+		kref_put(&tgt->kref, ibmvfc_release_tgt);
+		return;
+	}
+
+	abort_evt->hwq = qhandle->index;
+	ibmvfc_init_event(abort_evt, ibmvfc_nvme_abort_done, IBMVFC_CMD_FORMAT);
+	abort_evt->fcp_req = abort_req;
+	abort_req->private = abort_evt;
+
+	/* Initialize VFC command for abort */
+	vfc_cmd = ibmvfc_nvme_init_vfc_cmd(abort_evt, rport, abort_req);
+	vfc_cmd->correlation = cpu_to_be64((u64)abort_evt);
+
+	/* Build NVMe Abort command in the command buffer */
+	cmdiu = (struct nvme_fc_cmd_iu *)abort_req->cmdaddr;
+	sqe = &cmdiu->sqe;
+	memset(sqe, 0, sizeof(*sqe));
+
+	sqe->common.opcode = nvme_admin_abort_cmd;
+	sqe->common.command_id = abort_req->sqid; /* Use sqid as command_id for abort */
+	sqe->abort.sqid = cpu_to_le16(le16_to_cpu(abt_evt->fcp_req->sqid));
+	sqe->abort.cid = cpu_to_le16(((struct nvme_fc_cmd_iu *)abt_evt->fcp_req->cmdaddr)->sqe.common.command_id);
+
+	/* Send the abort command over the fabric */
+	rc = ibmvfc_send_event(abort_evt, vhost, 0);
+	if (rc) {
+		ibmvfc_dbg(vhost, "Failed to send NVMe abort command. rc=%d\n", rc);
+		ibmvfc_free_event(abort_evt);
+	}
+
+	kref_put(&tgt->kref, ibmvfc_release_tgt);
 }
 
 static struct nvme_fc_port_template ibmvfc_nvme_fc_transport = {
