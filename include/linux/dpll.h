@@ -318,4 +318,25 @@ int register_dpll_notifier(struct notifier_block *nb);
 
 int unregister_dpll_notifier(struct notifier_block *nb);
 
+/*
+ * RHEL:
+ * In addition to preserving the KABI using the *_rh trick,
+ * let's be nice and make the KAPI backwards compatible too.
+ * The "tracker" parameter is optional and defaults to NULL.
+ */
+#undef dpll_device_get
+#undef dpll_device_put
+#undef dpll_pin_get
+#undef dpll_pin_put
+#define __dpll_default_tracker(a,b,...) b
+#define dpll_default_tracker(...) __dpll_default_tracker(,##__VA_ARGS__,NULL)
+#define dpll_device_get(clock_id, dev_driver_id, module, ...) \
+	dpll_device_get_rh(clock_id, dev_driver_id, module, dpll_default_tracker(__VA_ARGS__))
+#define dpll_device_put(dpll, ...) \
+	dpll_device_put_rh(dpll, dpll_default_tracker(__VA_ARGS__))
+#define dpll_pin_get(clock_id, dev_driver_id, module, prop, ...) \
+	dpll_pin_get_rh(clock_id, dev_driver_id, module, prop, dpll_default_tracker(__VA_ARGS__))
+#define dpll_pin_put(pin, ...) \
+	dpll_pin_put_rh(pin, dpll_default_tracker(__VA_ARGS__))
+
 #endif

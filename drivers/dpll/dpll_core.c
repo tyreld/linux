@@ -18,6 +18,16 @@
 #include "dpll_core.h"
 #include "dpll_netlink.h"
 
+/* RHEL: KABI workaround. See include/linux/dpll.h */
+#undef dpll_device_get
+#undef dpll_device_put
+#undef dpll_pin_get
+#undef dpll_pin_put
+#define dpll_device_get	dpll_device_get_rh
+#define dpll_device_put	dpll_device_put_rh
+#define dpll_pin_get	dpll_pin_get_rh
+#define dpll_pin_put	dpll_pin_put_rh
+
 /* Mutex lock to protect DPLL subsystem devices and pins */
 DEFINE_MUTEX(dpll_lock);
 

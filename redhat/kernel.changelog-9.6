@@ -1,3 +1,39 @@
+* Mon Jun 01 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.119.1.el9_6]
+- ipv6: icmp: clear skb2->cb[] in ip6_err_gen_icmpv6_unreach() (Guillaume Nault) [RHEL-172668] {CVE-2026-43038}
+- ip6_tunnel: clear skb2->cb[] in ip4ip6_err() (Guillaume Nault) [RHEL-172644] {CVE-2026-43037}
+- smb: client: validate dacloffset before building DACL pointers (Paulo Alcantara) [RHEL-172819] {CVE-2026-31709}
+- smb: client: use kzalloc to zero-initialize security descriptor buffer (Paulo Alcantara) [RHEL-172819] {CVE-2026-31709}
+- smb: client: scope end_of_dacl to CIFS_DEBUG2 use in parse_dacl (Paulo Alcantara) [RHEL-172819] {CVE-2026-31709}
+- smb: client: require a full NFS mode SID before reading mode bits (Paulo Alcantara) [RHEL-172819] {CVE-2026-31709}
+- smb: client: validate the whole DACL before rewriting it in cifsacl (Paulo Alcantara) [RHEL-172819] {CVE-2026-31709}
+- cifs: add validation check for the fields in smb_aces (Paulo Alcantara) [RHEL-172819]
+- cifs: fix incorrect validation for num_aces field of smb_acl (Paulo Alcantara) [RHEL-172819]
+- smb: common: change the data type of num_aces to le16 (Paulo Alcantara) [RHEL-172819]
+Resolves: RHEL-172644, RHEL-172668, RHEL-172819
+
+* Thu May 28 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.118.1.el9_6]
+- netfilter: ip6t_eui64: reject invalid MAC header for all packets (CKI KWF BOT) [RHEL-171153] {CVE-2026-31685}
+- proc: fix type confusion in pde_set_flags() (Abhi Das) [RHEL-171798] {CVE-2025-38653}
+- proc: fix missing pde_set_flags() for net proc files (Abhi Das) [RHEL-171798] {CVE-2025-38653}
+- proc: use the same treatment to check proc_lseek as ones for proc_read_iter et.al (Abhi Das) [RHEL-171798] {CVE-2025-38653}
+- usbip: validate number_of_packets in usbip_pack_ret_submit() (CKI Backport Bot) [RHEL-171428] {CVE-2026-31607}
+- netfilter: nf_tables: release flowtable after rcu grace period on error (CKI Backport Bot) [RHEL-160457] {CVE-2026-23392}
+- nbd: defer config unlock in nbd_genl_connect (CKI KWF BOT) [RHEL-166948] {CVE-2025-68366}
+Resolves: RHEL-160457, RHEL-166948, RHEL-171153, RHEL-171428, RHEL-171798
+
+* Thu May 21 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.117.1.el9_6]
+- ice: set max queues in alloc_etherdev_mqs() (Michal Schmidt) [RHEL-174334]
+- ice: use netif_get_num_default_rss_queues() (Michal Schmidt) [RHEL-174334]
+- ice: set default rss queues num to physical cores / 2 (Michal Schmidt) [RHEL-174334]
+- md/bitmap: fix GPF in write_page caused by resize race (CKI Backport Bot) [RHEL-174099] {CVE-2026-43163}
+- dpll: make the "tracker" argument optional, default NULL (Michal Schmidt) [RHEL-174822]
+- net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared blocks (CKI KWF BOT) [RHEL-157326] {CVE-2026-23270}
+- net: bonding: fix use-after-free in bond_xmit_broadcast() (Arif Badar) [RHEL-168066] {CVE-2026-31419}
+- ice: Fix PTP NULL pointer dereference during VSI rebuild (CKI KWF BOT) [RHEL-150244] {CVE-2026-23210}
+- net/sched: sch_cake: Fix incorrect qlen reduction in cake_drop (CKI Backport Bot) [RHEL-150447] {CVE-2025-39766}
+- net/sched: Make cake_enqueue return NET_XMIT_CN when past buffer_limit (CKI Backport Bot) [RHEL-150447] {CVE-2025-39766}
+Resolves: RHEL-150244, RHEL-150447, RHEL-157326, RHEL-168066, RHEL-174099, RHEL-174334, RHEL-174822
+
 * Tue May 19 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-570.116.1.el9_6]
 - net: skbuff: propagate shared-frag marker through frag-transfer helpers (Sabrina Dubroca) [RHEL-176208] {CVE-2026-46300}
 - net: move skb_gro_receive_list from udp to core (Sabrina Dubroca) [RHEL-176208] {CVE-2026-46300}
