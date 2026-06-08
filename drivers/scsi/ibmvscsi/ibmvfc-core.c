@@ -5123,6 +5123,7 @@ static struct ibmvfc_event *ibmvfc_get_disc_event(struct ibmvfc_channels *channe
 	mad->bufflen = cpu_to_be32(channels->disc_buf_sz);
 	mad->buffer.va = cpu_to_be64(channels->disc_buf_dma);
 	mad->buffer.len = cpu_to_be32(channels->disc_buf_sz);
+	ibmvfc_dbg(vhost, "va (%pad) va.len (%d)\n", &channels->disc_buf_dma, channels->disc_buf_sz);
 	mad->flags = cpu_to_be32(IBMVFC_DISC_TGT_PORT_ID_WWPN_LIST);
 
 	return evt;
