@@ -608,6 +608,7 @@ static void ibmvfc_set_host_action(struct ibmvfc_host *vhost,
 	case IBMVFC_HOST_ACTION_REENABLE:
 	case IBMVFC_HOST_ACTION_RESET:
 		vhost->action = action;
+		dev_info(vhost->dev, "Target action REENABLE/RESET set\n");
 		break;
 	case IBMVFC_HOST_ACTION_INIT:
 	case IBMVFC_HOST_ACTION_TGT_DEL:
@@ -918,13 +919,15 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_host *vhost)
 	unsigned long flags;
 
 	ibmvfc_dereg_sub_crqs(vhost);
-
+	dev_info(vhost->dev, "Making CRQ Enable hcall\n");
 	/* Re-enable the CRQ */
 	do {
 		if (rc)
 			msleep(100);
 		rc = plpar_hcall_norets(H_ENABLE_CRQ, vdev->unit_address);
+		dev_info(vhost->dev, "hcall rc=%d\n", rc);
 	} while (rc == H_IN_PROGRESS || rc == H_BUSY || H_IS_LONG_BUSY(rc));
+	dev_info(vhost->dev, "CRQ Enable complete\n");
 
 	if (rc)
 		dev_err(vhost->dev, "Error enabling adapter (rc=%d)\n", rc);
@@ -5549,9 +5552,12 @@ static void ibmvfc_do_work(struct ibmvfc_host *vhost)
 		}
 		break;
 	case IBMVFC_HOST_ACTION_REENABLE:
+		dev_info(vhost->dev, "IBMVFC_REENABLE woke up on CPU %i\n", smp_processor_id());
 		list_splice_init(&vhost->purge, &purge);
 		spin_unlock_irqrestore(vhost->host->host_lock, flags);
+		dev_info(vhost->dev, "purging outstanding commands\n");
 		ibmvfc_complete_purge(&purge);
+		dev_info(vhost->dev, "commands purged\n");
 		rc = ibmvfc_reenable_crq_queue(vhost);
 
 		spin_lock_irqsave(vhost->host->host_lock, flags);
@@ -5568,6 +5574,7 @@ static void ibmvfc_do_work(struct ibmvfc_host *vhost)
 				dev_err(vhost->dev, "Error after enable (rc=%d)\n", rc);
 			}
 		}
+		dev_info(vhost->dev, "IBMVFC_REENABLE work done\n");
 		break;
 	case IBMVFC_HOST_ACTION_LOGO:
 		vhost->job_step(vhost);
